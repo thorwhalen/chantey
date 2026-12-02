@@ -1,0 +1,35 @@
+chantey.tools
+=============
+
+.. automodule:: chantey.tools
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      MIN_RATE
+      MAX_RATE
+      DFLT_LIMIT
+      MAX_LIMIT
+      NOT_SET_UP
+      ERROR_WORDS
+      TOOLS
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      audio_list
+      audio_next
+      audio_pause
+      audio_play
+      audio_previous
+      audio_resume
+      audio_seek
+      audio_set_speed
+      audio_status
+      configure
+      spoken_age
+      spoken_duration
+   

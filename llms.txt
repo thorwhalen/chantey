@@ -1,0 +1,24 @@
+# chantey
+
+> Control your listening from Claude: list, play, pause, seek, skip and speed for a web player you are signed in to, over MCP or a CLI, with pluggable sources and no audio links handed to the model.
+
+
+## Pages
+
+- [chantey](index.html.md): Control your listening from Claude: “list the recent stuff”, “play the second one”, “pause”, “back t...
+- [API reference](api.html.md): | &#96;chantey&#96;   | chantey: control your listening from Claude (or any agent): list, play, pause, seek,...
+- [chantey](_autosummary/chantey.html.md): chantey: control your listening from Claude (or any agent): list, play, pause, seek, next, speed.
+- [chantey.channel](_autosummary/chantey.channel.html.md): The channel between whoever gives orders (a voice model, a CLI) and the players that play.
+- [chantey.items](_autosummary/chantey.items.html.md): What can be played: items from sources, a speakable list of them, and finding “that one”.
+- [chantey.mcp](_autosummary/chantey.mcp.html.md): MCP surface: the verbs of &#96;chantey.tools&#96;, by string ref, so the core imports no MCP.
+- [chantey.tools](_autosummary/chantey.tools.html.md): The listening verbs: plain functions, JSON-ready dicts out; the CLI, MCP and any gate call these.
+- [For AI agents](ai-agents.html.md): &#96;chantey&#96; ships artifacts for coding agents alongside its code. This page lists
+- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-12-02 20:28 UTC&#42;&#42; from commit &lt;a href="https://github.com/tho...
+
+## Optional
+
+- [chantey.md](chantey.md): Complete documentation in a single file.
+
+## Build
+
+- [build_info.json](build_info.json): build provenance (commit, version, tool versions, whether the docs match the package)

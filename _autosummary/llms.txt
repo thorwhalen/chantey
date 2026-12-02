@@ -1,0 +1,16 @@
+# chantey
+
+> Control your listening from Claude: list, play, pause, seek, skip and speed for a web player you are signed in to, over MCP or a CLI, with pluggable sources and no audio links handed to the model.
+
+
+## Pages in this subsection
+
+- [chantey](chantey.html.md): chantey: control your listening from Claude (or any agent): list, play, pause, seek, next, speed.
+- [chantey.channel](chantey.channel.html.md): The channel between whoever gives orders (a voice model, a CLI) and the players that play.
+- [chantey.items](chantey.items.html.md): What can be played: items from sources, a speakable list of them, and finding “that one”.
+- [chantey.mcp](chantey.mcp.html.md): MCP surface: the verbs of &#96;chantey.tools&#96;, by string ref, so the core imports no MCP.
+- [chantey.tools](chantey.tools.html.md): The listening verbs: plain functions, JSON-ready dicts out; the CLI, MCP and any gate call these.
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.

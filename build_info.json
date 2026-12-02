@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "built_at": "2026-12-02T20:28:58Z",
+  "package": {
+    "name": "chantey",
+    "version": "0.0.1",
+    "display_name": "chantey",
+    "source": "pyproject.toml"
+  },
+  "git": {
+    "available": true,
+    "commit": "bfdc15ba01641ba94e6f0f5e6c7a267a0c4b6fd3",
+    "short_commit": "bfdc15b",
+    "branch": "main",
+    "tags": [],
+    "dirty": false,
+    "remote_url": "https://github.com/thorwhalen/chantey",
+    "commit_url": "https://github.com/thorwhalen/chantey/commit/bfdc15ba01641ba94e6f0f5e6c7a267a0c4b6fd3",
+    "error": null
+  },
+  "ci": {
+    "provider": "github",
+    "repository": "thorwhalen/chantey",
+    "sha": "bfdc15ba01641ba94e6f0f5e6c7a267a0c4b6fd3",
+    "sha_in_history": true,
+    "ref": "refs/heads/main",
+    "ref_name": "main",
+    "run_id": "46963545623",
+    "run_url": "https://github.com/thorwhalen/chantey/actions/runs/46963545623",
+    "server_url": "https://github.com"
+  },
+  "tools": {
+    "epythet": "0.2.25",
+    "sphinx": "9.1.1",
+    "docutils": "0.22.4",
+    "python": "3.12.16"
+  },
+  "config": {
+    "theme": "auto",
+    "html_theme": "sphinxawesome_theme",
+    "accent": "#933331",
+    "mode": "auto",
+    "api_generator": "autosummary",
+    "ignore": [
+      "tests/",
+      "scrap/",
+      "examples/"
+    ],
+    "agent_outputs": true,
+    "aggregates": [
+      "md"
+    ],
+    "ai_artifacts": true,
+    "provenance": true,
+    "docs_dir": "docsrc"
+  },
+  "site": {
+    "modules_documented": 5,
+    "objects_documented": 59
+  },
+  "pypi": {
+    "checked": true,
+    "latest": null,
+    "relation": "unknown",
+    "error": null
+  },
+  "reproduce": "git clone https://github.com/thorwhalen/chantey && cd chantey\ngit checkout bfdc15ba01641ba94e6f0f5e6c7a267a0c4b6fd3\npip install \"epythet==0.2.25\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "warnings": [],
+  "alignment": {
+    "aligned": true,
+    "notes": []
+  }
+}

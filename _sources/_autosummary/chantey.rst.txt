@@ -1,0 +1,17 @@
+﻿chantey
+=======
+
+.. automodule:: chantey
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   channel
+   items
+   mcp
+   router
+   tools

@@ -1,0 +1,32 @@
+chantey.channel
+===============
+
+.. automodule:: chantey.channel
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      PROTOCOL
+      CONNECTED_WITHIN_S
+      FRESH_PLAY_S
+      RESTART_AFTER_S
+      MAX_QUEUE
+      MAX_PLAYERS
+      ERRORS
+      STATE_FIELDS
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      check_report
+      device_id_of
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Channel
+   

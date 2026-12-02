@@ -1,0 +1,31 @@
+chantey.items
+=============
+
+.. automodule:: chantey.items
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      Source
+      MAX_TITLE
+      AUDIO_EXTENSIONS
+      MATCH_CUTOFF
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      clean_text
+      folder_source
+      gather
+      looks_like_link
+      newest_first
+      normalized
+      numbered
+      ordinal
+      pick
+      scrubbed
+      search
+   

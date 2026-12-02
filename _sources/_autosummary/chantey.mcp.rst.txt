@@ -1,0 +1,20 @@
+chantey.mcp
+===========
+
+.. automodule:: chantey.mcp
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      READ_ONLY
+      IDEMPOTENT
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      annotations_of
+      mk_server
+   
