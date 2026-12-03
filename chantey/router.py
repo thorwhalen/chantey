@@ -35,7 +35,11 @@ from chantey.channel import Channel, device_id_of
 DFLT_POLL_S = 0.5
 #: How often the stream sends a keep-alive comment, in seconds.
 DFLT_HEARTBEAT_S = 15.0
-SSE_HEADERS = {"Cache-Control": "no-cache", "X-Accel-Buffering": "no", "Connection": "keep-alive"}
+SSE_HEADERS = {
+    "Cache-Control": "no-cache",
+    "X-Accel-Buffering": "no",
+    "Connection": "keep-alive",
+}
 
 
 def _event(name: str, data: dict, *, event_id=None) -> str:
@@ -43,8 +47,12 @@ def _event(name: str, data: dict, *, event_id=None) -> str:
     return f"{head}event: {name}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
 
 
-def mk_router(channel_for: Callable[[Request], Channel], *, poll_s: float = DFLT_POLL_S,
-              heartbeat_s: float = DFLT_HEARTBEAT_S) -> APIRouter:
+def mk_router(
+    channel_for: Callable[[Request], Channel],
+    *,
+    poll_s: float = DFLT_POLL_S,
+    heartbeat_s: float = DFLT_HEARTBEAT_S,
+) -> APIRouter:
     """The player routes (see the module docstring) over the channel ``channel_for(request)`` returns."""
     router = APIRouter()
 
@@ -73,7 +81,9 @@ def mk_router(channel_for: Callable[[Request], Channel], *, poll_s: float = DFLT
                     ch.seen(device_id, device)
                     yield ": beat\n\n"
 
-        return StreamingResponse(stream(), media_type="text/event-stream", headers=SSE_HEADERS)
+        return StreamingResponse(
+            stream(), media_type="text/event-stream", headers=SSE_HEADERS
+        )
 
     @router.get("/desired")
     def desired(request: Request):

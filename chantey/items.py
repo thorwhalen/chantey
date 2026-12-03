@@ -48,11 +48,29 @@ AUDIO_EXTENSIONS = frozenset({".mp3", ".m4a", ".aac", ".ogg", ".opus", ".wav", "
 MATCH_CUTOFF = 0.45
 
 ORDINALS = {
-    "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5,
-    "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10,
-    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
-    "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
-    "last": -1, "latest": 1, "newest": 1,
+    "first": 1,
+    "second": 2,
+    "third": 3,
+    "fourth": 4,
+    "fifth": 5,
+    "sixth": 6,
+    "seventh": 7,
+    "eighth": 8,
+    "ninth": 9,
+    "tenth": 10,
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+    "ten": 10,
+    "last": -1,
+    "latest": 1,
+    "newest": 1,
 }
 #: Unicode categories dropped from text: controls, format characters (direction marks,
 #: zero-width and tag characters, which can hide instructions), surrogates, private use
@@ -182,7 +200,8 @@ def search(items: Iterable[dict], query: str) -> list[dict]:
     """The items whose title or source contains every word of ``query`` (case ignored)."""
     words = query.lower().split()
     return [
-        i for i in items
+        i
+        for i in items
         if all(w in f"{i['title']} {i['source']}".lower() for w in words)
     ]
 

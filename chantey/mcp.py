@@ -47,7 +47,9 @@ def annotations_of(name: str) -> dict:
     }
 
 
-def mk_server(*, name: str = SERVER_NAME, instructions: str = SERVER_INSTRUCTIONS, **kwargs):
+def mk_server(
+    *, name: str = SERVER_NAME, instructions: str = SERVER_INSTRUCTIONS, **kwargs
+):
     """The MCP server over :data:`TOOL_REFS`, with the instructions and annotations.
 
     ``kwargs`` (``auth``, ``middleware`` …) go to ``py2mcp.mk_mcp_from_refs``.
@@ -55,7 +57,9 @@ def mk_server(*, name: str = SERVER_NAME, instructions: str = SERVER_INSTRUCTION
     from py2mcp import mk_mcp_from_refs
 
     kwargs.setdefault("annotations", lambda func: annotations_of(func.__name__))
-    return mk_mcp_from_refs(list(TOOL_REFS), name=name, instructions=instructions, **kwargs)
+    return mk_mcp_from_refs(
+        list(TOOL_REFS), name=name, instructions=instructions, **kwargs
+    )
 
 
 if __name__ == "__main__":

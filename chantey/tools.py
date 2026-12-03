@@ -45,7 +45,16 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from chantey.channel import Channel
-from chantey.items import Source, folder_source, gather, newest_first, numbered, ordinal, pick, search
+from chantey.items import (
+    Source,
+    folder_source,
+    gather,
+    newest_first,
+    numbered,
+    ordinal,
+    pick,
+    search,
+)
 
 #: Speeds the player accepts.
 MIN_RATE, MAX_RATE = 0.5, 3.0
@@ -67,18 +76,33 @@ _config: dict = {}
 SETTINGS = ("sources", "channel", "data_dir", "wait_s", "player", "player_url")
 
 
-def configure(*, sources: Iterable[Source] | None = None, channel: Callable[[], object] | None = None,
-              data_dir=None, wait_s: float | None = None, player: str | None = None,
-              player_url: str | None = None) -> None:
+def configure(
+    *,
+    sources: Iterable[Source] | None = None,
+    channel: Callable[[], object] | None = None,
+    data_dir=None,
+    wait_s: float | None = None,
+    player: str | None = None,
+    player_url: str | None = None,
+) -> None:
     """Set, in this process, what the environment or the config file would (``None`` leaves a value)."""
-    for k, v in dict(sources=sources, channel=channel, data_dir=data_dir, wait_s=wait_s,
-                     player=player, player_url=player_url).items():
+    for k, v in dict(
+        sources=sources,
+        channel=channel,
+        data_dir=data_dir,
+        wait_s=wait_s,
+        player=player,
+        player_url=player_url,
+    ).items():
         if v is not None:
             _config[k] = list(v) if k == "sources" else v
 
 
 def _config_file() -> dict:
-    path = Path(os.environ.get("CHANTEY_CONFIG") or Path.home() / ".config" / "chantey" / "config.json")
+    path = Path(
+        os.environ.get("CHANTEY_CONFIG")
+        or Path.home() / ".config" / "chantey" / "config.json"
+    )
     try:
         return json.loads(path.read_text())
     except FileNotFoundError:
@@ -128,7 +152,11 @@ def _player() -> str:
 def _player_url() -> str:
     url = _setting("player_url") or ""
     parts = urlsplit(url)
-    return url if parts.scheme in ("http", "https") and not parts.query and not parts.fragment else ""
+    return (
+        url
+        if parts.scheme in ("http", "https") and not parts.query and not parts.fragment
+        else ""
+    )
 
 
 def _answers(verb):
@@ -138,7 +166,9 @@ def _answers(verb):
     def answered(*args, **kwargs):
         try:
             return verb(*args, **kwargs)
-        except Exception as e:  # the exception's text may hold a path or a link: never returned
+        except (
+            Exception
+        ) as e:  # the exception's text may hold a path or a link: never returned
             _log.error("chantey %s failed: %s", verb.__name__, type(e).__name__)
             return {"ok": False, "say": NOT_SET_UP}
 
@@ -150,6 +180,7 @@ def _quoted(title) -> str:
 
 
 # --- words ---------------------------------------------------------------------
+
 
 def spoken_duration(seconds) -> str:
     """A length of time as a voice says it.
@@ -195,10 +226,18 @@ def spoken_age(created: str, *, now: datetime | None = None) -> str:
 
 
 def _line(item: dict) -> str:
-    bits = [b for b in (item.get("source"),
-                        spoken_duration(item["duration_s"]) if item.get("duration_s") else "",
-                        spoken_age(item.get("created", ""))) if b]
-    return f"{item['n']}. {_quoted(item['title'])}" + (f" ({', '.join(bits)})" if bits else "")
+    bits = [
+        b
+        for b in (
+            item.get("source"),
+            spoken_duration(item["duration_s"]) if item.get("duration_s") else "",
+            spoken_age(item.get("created", "")),
+        )
+        if b
+    ]
+    return f"{item['n']}. {_quoted(item['title'])}" + (
+        f" ({', '.join(bits)})" if bits else ""
+    )
 
 
 def _brief(item: dict) -> dict:
@@ -207,6 +246,7 @@ def _brief(item: dict) -> dict:
 
 
 # --- edits and waiting --------------------------------------------------------------
+
 
 def _desire(done: str, **changes) -> dict:
     """Edit the desired state, wait briefly for a player to apply it, and say what happened."""
@@ -225,18 +265,28 @@ def _desire(done: str, **changes) -> dict:
     out = {"version": d["version"], "desired": _wanted(d), "player": _summary(state)}
     if applied and applied.get("error"):
         why = ERROR_WORDS.get(applied["error"], ERROR_WORDS["other"])
-        return {"ok": False, "say": f"{_player().capitalize()} could not play: {why}.", **out}
+        return {
+            "ok": False,
+            "say": f"{_player().capitalize()} could not play: {why}.",
+            **out,
+        }
     if applied:
         return {"ok": True, "say": done, **out}
     if not state.get("connected"):
         url = _player_url()
         return {
-            "ok": True, "pending": True,
+            "ok": True,
+            "pending": True,
             "say": f"No player is open now; {_player()} will do it when it opens.",
-            **out, **({"open": url} if url else {}),
+            **out,
+            **({"open": url} if url else {}),
         }
-    return {"ok": True, "pending": True,
-            "say": f"Done; {_player()} will catch up when it has the sound back.", **out}
+    return {
+        "ok": True,
+        "pending": True,
+        "say": f"Done; {_player()} will catch up when it has the sound back.",
+        **out,
+    }
 
 
 def _wanted(d: dict) -> dict:
@@ -245,12 +295,23 @@ def _wanted(d: dict) -> dict:
 
 
 def _summary(state: dict) -> dict:
-    keys = ("connected", "playing", "item_id", "title", "position_s", "duration_s", "rate", "device",
-            "error", "players")
+    keys = (
+        "connected",
+        "playing",
+        "item_id",
+        "title",
+        "position_s",
+        "duration_s",
+        "rate",
+        "device",
+        "error",
+        "players",
+    )
     return {k: state[k] for k in keys if k in state}
 
 
 # --- the verbs -------------------------------------------------------------------
+
 
 @_answers
 def audio_list(*, limit: int = DFLT_LIMIT, query: str = "", source: str = "") -> dict:
@@ -269,7 +330,13 @@ def audio_list(*, limit: int = DFLT_LIMIT, query: str = "", source: str = "") ->
     shown = numbered(newest_first(items)[:limit])
     _channel().remember_list([_brief(i) for i in shown])
     if not shown:
-        return {"ok": True, "say": "Nothing matches." if (query or source) else "There is nothing to play.", "items": []}
+        return {
+            "ok": True,
+            "say": "Nothing matches."
+            if (query or source)
+            else "There is nothing to play.",
+            "items": [],
+        }
     say = " ".join(_line(i) + "." for i in shown)
     return {"ok": True, "say": say, "items": [_brief(i) for i in shown]}
 
@@ -283,17 +350,26 @@ def audio_play(which: str = "1", *, from_start: bool = False) -> dict:
     item = None
     if ordinal(which) is not None:
         listed = _channel().last_list()["items"] or [
-            _brief(i) for i in numbered(newest_first(gather(_sources())))[:MAX_LIMIT]]
+            _brief(i) for i in numbered(newest_first(gather(_sources())))[:MAX_LIMIT]
+        ]
         item = pick(listed, which)
     else:
         item = pick(newest_first(gather(_sources())), which)
     if item is None:
-        return {"ok": False, "say": "I did not find that. Ask for the list first, or say words from the title."}
+        return {
+            "ok": False,
+            "say": "I did not find that. Ask for the list first, or say words from the title.",
+        }
     queue = [i["id"] for i in _channel().last_list()["items"]]
     if item["id"] not in queue:
         queue = [item["id"]]
-    res = _desire(f"Playing {_quoted(item['title'])}" + (" from the start." if from_start else "."),
-                  item_id=item["id"], from_start=bool(from_start), queue=queue)
+    res = _desire(
+        f"Playing {_quoted(item['title'])}"
+        + (" from the start." if from_start else "."),
+        item_id=item["id"],
+        from_start=bool(from_start),
+        queue=queue,
+    )
     return {**res, "item": _brief(item)}
 
 
@@ -364,7 +440,11 @@ def audio_status() -> dict:
     s = ch.state()
     summary = _summary(s)
     if not s.get("item_id"):
-        say = "Nothing is playing." if s.get("connected") else f"No player is open. Open {_player()} to listen."
+        say = (
+            "Nothing is playing."
+            if s.get("connected")
+            else f"No player is open. Open {_player()} to listen."
+        )
         return {"ok": True, "say": say, "player": summary}
     title = _title_of(ch, s["item_id"], s.get("title") or "")
     summary["title"] = title
@@ -374,9 +454,22 @@ def audio_status() -> dict:
     rate = f", at {s['rate']:g} times speed" if s.get("rate") and s["rate"] != 1 else ""
     verb = "Playing" if s.get("playing") else "Paused on"
     tail = "" if s.get("connected") else f" ({_player()} is not connected now)"
-    return {"ok": True, "say": f"{verb} {title}, {where} in{of}{rate}.{tail}", "player": summary}
+    return {
+        "ok": True,
+        "say": f"{verb} {title}, {where} in{of}{rate}.{tail}",
+        "player": summary,
+    }
 
 
 #: The verbs, in the order a surface lists them (the CLI and MCP read this one list).
-TOOLS = (audio_list, audio_play, audio_pause, audio_resume, audio_next, audio_previous,
-         audio_seek, audio_set_speed, audio_status)
+TOOLS = (
+    audio_list,
+    audio_play,
+    audio_pause,
+    audio_resume,
+    audio_next,
+    audio_previous,
+    audio_seek,
+    audio_set_speed,
+    audio_status,
+)

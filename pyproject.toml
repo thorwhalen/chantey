@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "chantey"
-version = "0.0.1"
+version = "0.0.2"
 description = "Control your listening from Claude: list, play, pause, seek, skip and speed for a web player you are signed in to, over MCP or a CLI, with pluggable sources and no audio links handed to the model."
 readme = "README.md"
 requires-python = ">=3.10"

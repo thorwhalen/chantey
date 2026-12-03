@@ -79,17 +79,39 @@ MAX_QUEUE, MAX_PLAYERS = 50, 8
 ERRORS = ("autoplay_blocked", "not_in_library", "load_failed", "other")
 #: State fields a player may report: (type, longest text kept).
 STATE_FIELDS = {
-    "device": (str, 40), "item_id": (str, 200), "title": (str, 120), "position_s": (float, 0),
-    "duration_s": (float, 0), "playing": (bool, 0), "rate": (float, 0), "error": (str, 0),
+    "device": (str, 40),
+    "item_id": (str, 200),
+    "title": (str, 120),
+    "position_s": (float, 0),
+    "duration_s": (float, 0),
+    "playing": (bool, 0),
+    "rate": (float, 0),
+    "error": (str, 0),
     "applied_version": (int, 0),
 }
 DEVICE_ID = re.compile(r"[A-Za-z0-9_-]{1,64}")
 DFLT_DEVICE_ID = "default"
-DESIRED, PLAYERS, LAST_LIST, LOCK = "desired.json", "players.json", "last_list.json", ".lock"
+DESIRED, PLAYERS, LAST_LIST, LOCK = (
+    "desired.json",
+    "players.json",
+    "last_list.json",
+    ".lock",
+)
 EMPTY_DESIRED = {
-    "protocol": PROTOCOL, "version": 0, "item_id": None, "item_version": 0, "from_start": False,
-    "playing": False, "playing_version": 0, "rate": 1.0, "rate_version": 0, "seek_to_s": None,
-    "seek_version": 0, "queue": [], "updated_at": None, "playing_set_at": None,
+    "protocol": PROTOCOL,
+    "version": 0,
+    "item_id": None,
+    "item_version": 0,
+    "from_start": False,
+    "playing": False,
+    "playing_version": 0,
+    "rate": 1.0,
+    "rate_version": 0,
+    "seek_to_s": None,
+    "seek_version": 0,
+    "queue": [],
+    "updated_at": None,
+    "playing_set_at": None,
 }
 
 
@@ -186,10 +208,18 @@ class Channel:
         """What the players should be doing (the empty state when nothing was ever asked)."""
         return {**EMPTY_DESIRED, **_read(self.root / DESIRED, {}), "protocol": PROTOCOL}
 
-    def edit(self, *, item_id: str | None = None, from_start: bool = False,
-             playing: bool | None = None, rate: float | None = None,
-             seek_to_s: float | None = None, seek_by_s: float | None = None,
-             skip: str | None = None, queue: Sequence[str] | None = None) -> dict:
+    def edit(
+        self,
+        *,
+        item_id: str | None = None,
+        from_start: bool = False,
+        playing: bool | None = None,
+        rate: float | None = None,
+        seek_to_s: float | None = None,
+        seek_by_s: float | None = None,
+        skip: str | None = None,
+        queue: Sequence[str] | None = None,
+    ) -> dict:
         """Edit the desired state; returns it, with its new ``version``.
 
         ``item_id`` loads an item (from where the user stopped, or ``from_start``) and plays
@@ -215,21 +245,33 @@ class Channel:
                 if skip == "previous" and here.get("position_s", 0) > RESTART_AFTER_S:
                     seek_to_s = 0.0
                 else:
-                    target = _neighbour(d["queue"], current, 1 if skip == "next" else -1)
+                    target = _neighbour(
+                        d["queue"], current, 1 if skip == "next" else -1
+                    )
                     if target is None:
                         raise LookupError(f"there is no {skip} item")
                     item_id, from_start = target, False
             if item_id is not None:
-                d.update(item_id=str(item_id), item_version=v, from_start=bool(from_start),
-                         seek_to_s=None)
+                d.update(
+                    item_id=str(item_id),
+                    item_version=v,
+                    from_start=bool(from_start),
+                    seek_to_s=None,
+                )
                 if playing is None:
                     playing = True
             if seek_by_s is not None:
-                seek_to_s = max(0.0, here.get("position_s", 0.0) + _number(seek_by_s, "seek_by_s"))
+                seek_to_s = max(
+                    0.0, here.get("position_s", 0.0) + _number(seek_by_s, "seek_by_s")
+                )
             if seek_to_s is not None:
-                d.update(seek_to_s=max(0.0, _number(seek_to_s, "seek_to_s")), seek_version=v)
+                d.update(
+                    seek_to_s=max(0.0, _number(seek_to_s, "seek_to_s")), seek_version=v
+                )
             if playing is not None:
-                d.update(playing=bool(playing), playing_version=v, playing_set_at=self.now())
+                d.update(
+                    playing=bool(playing), playing_version=v, playing_set_at=self.now()
+                )
             if rate is not None:
                 d.update(rate=float(rate), rate_version=v)
             d.update(version=v, updated_at=self.now())
@@ -240,7 +282,9 @@ class Channel:
         """The desired state as a (re)connecting player should apply it: a stale "playing" is flagged."""
         d = self.desired()
         set_at = d.get("playing_set_at")
-        d["stale_play"] = bool(d["playing"] and set_at is not None and self.now() - set_at > FRESH_PLAY_S)
+        d["stale_play"] = bool(
+            d["playing"] and set_at is not None and self.now() - set_at > FRESH_PLAY_S
+        )
         return d
 
     # --- what the players report -----------------------------------------------------
@@ -249,7 +293,9 @@ class Channel:
             players = _read(self.root / PLAYERS, {})
             players[device_id] = change(dict(players.get(device_id, {})))
             if len(players) > MAX_PLAYERS:  # forget the players not seen for longest
-                keep = sorted(players, key=lambda k: players[k].get("seen_at", 0), reverse=True)
+                keep = sorted(
+                    players, key=lambda k: players[k].get("seen_at", 0), reverse=True
+                )
                 players = {k: players[k] for k in keep[:MAX_PLAYERS]}
             _write(self.root / PLAYERS, players)
         return players[device_id]
@@ -290,7 +336,10 @@ class Channel:
         """Each player's last report, by ``device_id``, with ``connected``."""
         t = self.now()
         return {
-            k: {**s, "connected": t - s.get("seen_at", float("-inf")) <= CONNECTED_WITHIN_S}
+            k: {
+                **s,
+                "connected": t - s.get("seen_at", float("-inf")) <= CONNECTED_WITHIN_S,
+            }
             for k, s in _read(self.root / PLAYERS, {}).items()
         }
 
@@ -300,10 +349,18 @@ class Channel:
         ps = self.players()
         if not ps:
             return {"connected": False, "players": 0}
-        did = max(ps, key=lambda k: (ps[k].get("reported_at") or 0, ps[k].get("seen_at") or 0))
-        s = {**ps[did], "device_id": did, "players": sum(p["connected"] for p in ps.values())}
+        did = max(
+            ps, key=lambda k: (ps[k].get("reported_at") or 0, ps[k].get("seen_at") or 0)
+        )
+        s = {
+            **ps[did],
+            "device_id": did,
+            "players": sum(p["connected"] for p in ps.values()),
+        }
         if s.get("playing") and s.get("reported_at") is not None:
-            pos = s.get("position_s", 0.0) + (self.now() - s["reported_at"]) * s.get("rate", 1.0)
+            pos = s.get("position_s", 0.0) + (self.now() - s["reported_at"]) * s.get(
+                "rate", 1.0
+            )
             if s.get("duration_s"):
                 pos = min(pos, s["duration_s"])
             s["position_s"] = round(pos, 1)
@@ -311,7 +368,9 @@ class Channel:
 
     def applied(self, version: int) -> dict | None:
         """The report of a player that applied ``version`` (the latest such), else ``None``."""
-        done = [s for s in self.players().values() if s.get("applied_version", 0) >= version]
+        done = [
+            s for s in self.players().values() if s.get("applied_version", 0) >= version
+        ]
         return max(done, key=lambda s: s.get("reported_at") or 0) if done else None
 
     # --- the last list ---------------------------------------------------------------
@@ -319,7 +378,11 @@ class Channel:
         """Keep ``items`` (numbered) as the list the user heard last; returns it with its generation."""
         with self._locked():
             prev = _read(self.root / LAST_LIST, {})
-            kept = {"generation": int(prev.get("generation", 0)) + 1, "at": self.now(), "items": items}
+            kept = {
+                "generation": int(prev.get("generation", 0)) + 1,
+                "at": self.now(),
+                "items": items,
+            }
             _write(self.root / LAST_LIST, kept)
         return kept
 

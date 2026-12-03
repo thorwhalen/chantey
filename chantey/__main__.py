@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: MIT
 """CLI over the listening verbs: ``chantey <verb> [args]`` prints the verb's JSON answer.
 
-    chantey audio-list --limit 5
-    chantey audio-play 2
-    chantey audio-play "rates outlook" --from-start
-    chantey audio-seek --by-s -30
-    chantey audio-next
-    chantey audio-status
+chantey audio-list --limit 5
+chantey audio-play 2
+chantey audio-play "rates outlook" --from-start
+chantey audio-seek --by-s -30
+chantey audio-next
+chantey audio-status
 """
 
 from __future__ import annotations
@@ -27,7 +27,9 @@ def main(argv=None) -> int:
     """Run one verb (``argv``, default the command line)."""
     import cw
 
-    return cw.dispatch(list(TOOLS), argv, convention=cw.MODERN, egress=_json_egress, prog="chantey")
+    return cw.dispatch(
+        list(TOOLS), argv, convention=cw.MODERN, egress=_json_egress, prog="chantey"
+    )
 
 
 if __name__ == "__main__":
